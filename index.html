@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VizPilot — Prompt to Business Visualizations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div class="brand">
+          <span class="brand__logo">📊</span>
+          <h1 class="brand__title">VizPilot</h1>
+        </div>
+        <div class="header__actions">
+          <button id="btn-export-csv" class="btn" title="Export data as CSV">Export CSV</button>
+          <button id="btn-export-image" class="btn btn--primary" title="Download chart image">Download PNG</button>
+        </div>
+      </header>
+
+      <main class="app__main">
+        <section class="panel panel--prompt">
+          <label for="prompt" class="label">Describe the visualization you want</label>
+          <div class="prompt__row">
+            <textarea id="prompt" class="input input--prompt" rows="3" placeholder="e.g., Compare monthly sales for 2024 by region as a stacked bar chart"></textarea>
+            <button id="btn-generate" class="btn btn--primary">Generate</button>
+          </div>
+          <div class="presets" id="presets"></div>
+          <div class="status" id="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel panel--chart">
+          <div id="chart" class="chart"></div>
+        </section>
+
+        <section class="panel panel--data">
+          <h3 class="panel__title">Generated Data</h3>
+          <div class="table-wrapper">
+            <table id="data-table" class="table"></table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app__footer">
+        <span>Made with Plotly · Client-side only</span>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
